@@ -1,0 +1,23 @@
+# PHP dependencies (installed with `composer install`)
+/vendor/
+.phpunit.cache/
+.phpunit.result.cache
+
+# Frontend dependencies and build output
+/frontend/node_modules/
+/frontend/dist/
+*.tsbuildinfo
+
+# IDE and editor settings
+.idea/
+.vscode/
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local environment
+.env
+.env.*
+!.env.example

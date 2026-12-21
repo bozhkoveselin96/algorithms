@@ -1,0 +1,29 @@
+{
+    "name": "bozhkoveselin/algorithms",
+    "description": "Classic sorting and searching algorithms in modern PHP, with a React visualizer that replays every step.",
+    "type": "project",
+    "require": {
+        "php": ">=8.6"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^13.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Algorithms\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Algorithms\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "serve": "php -S 0.0.0.0:8000 public/index.php",
+        "demo": "php bin/demo.php"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

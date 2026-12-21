@@ -1,0 +1,31 @@
+# One command to run everything:  docker compose up
+# Then open http://localhost:5173
+services:
+  api:
+    build:
+      context: docker
+      dockerfile: php.Dockerfile
+    # Run as your user so vendor/ is not owned by root (1000 is the usual first Linux/WSL user).
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      COMPOSER_HOME: /tmp/composer
+    volumes:
+      - .:/app
+    command: sh -c "composer install --no-interaction --no-progress && php -S 0.0.0.0:8000 public/index.php"
+    ports:
+      - "8000:8000"
+
+  web:
+    image: node:lts-alpine
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    environment:
+      API_URL: http://api:8000
+      npm_config_cache: /tmp/npm
+    command: sh -c "npm install --no-fund --no-audit && npm run dev"
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
