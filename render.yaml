@@ -1,0 +1,10 @@
+# Render Blueprint: one free web service running the API and the React visualizer.
+services:
+  - type: web
+    name: algorithms-visualizer
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/algorithms
+    autoDeploy: true

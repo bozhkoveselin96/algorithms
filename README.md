@@ -29,6 +29,13 @@ Then open **http://localhost:5173**. Pick an algorithm, generate or type some nu
 
 Keyboard shortcuts in the visualizer: **Space** plays or pauses, **← / →** step back or forward, **Home / End** jump to the start or end.
 
+### Deploy for free (Render)
+
+`Dockerfile` in the repository root builds one image with the PHP API and the React visualizer,
+served together by PHP's built-in server on `$PORT` (see `deploy/router.php`). `render.yaml` describes a
+free Render web service for it: in Render, choose **New → Blueprint** and pick this repository.
+Free Render services sleep after 15 minutes without traffic and take about a minute to wake up.
+
 ### Without Docker
 
 You need PHP 8.6 with `mbstring`, Composer and a current Node.js LTS:
